@@ -10,17 +10,9 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDaprClient();
 builder.Services.AddSingleton<SocialProfileDetailsValidator>();
 
-// Register Dapr Workflow
-builder.Services.AddDaprWorkflow(options =>
-{
-    // Register workflow
-    options.RegisterWorkflow<ProfileWorkflow>();
-
-    // Register activities
-    options.RegisterActivity<ValidationActivity>();
-    options.RegisterActivity<StorageActivity>();
-    options.RegisterActivity<NotificationActivity>();
-});
+// Register Dapr Workflow. The workflow and activity classes are discovered and registered
+// by the Dapr.Workflow source generator, so they don't need to be registered one by one.
+builder.Services.AddDaprWorkflow();
 
 var app = builder.Build();
 

@@ -15,13 +15,13 @@ public class ProfileWorkflowTests
     {
         var context = Substitute.For<WorkflowContext>();
         context.CallActivityAsync<ValidationResult>(
-                nameof(ValidationActivity), Arg.Any<object?>(), Arg.Any<WorkflowTaskOptions?>())
+                nameof(ValidationActivity), Arg.Any<SocialProfileDetails>(), Arg.Any<WorkflowTaskOptions?>())
             .Returns(validation);
         context.CallActivityAsync<StorageResult>(
-                nameof(StorageActivity), Arg.Any<object?>(), Arg.Any<WorkflowTaskOptions?>())
+                nameof(StorageActivity), Arg.Any<SocialProfileDetails>(), Arg.Any<WorkflowTaskOptions?>())
             .Returns(new StorageResult(true, "Profile p1 saved to state store."));
         context.CallActivityAsync<NotificationResult>(
-                nameof(NotificationActivity), Arg.Any<object?>(), Arg.Any<WorkflowTaskOptions?>())
+                nameof(NotificationActivity), Arg.Any<NotificationInput>(), Arg.Any<WorkflowTaskOptions?>())
             .Returns(new NotificationResult(true, "Notification sent successfully."));
         return context;
     }
