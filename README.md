@@ -14,6 +14,7 @@ This repo contains Dapr applications to demonstrate several Dapr building block 
 ## Table of Contents
 
 - [Prequisites](#prerequisites)
+- [Running the unit tests](#running-the-unit-tests)
 - [Running the demos with DemoTime](#running-the-demos-with-demotime)
 - [Diagrid Dev Dashboard](#diagrid-dev-dashboard)
 - [Diagrid](#diagrid)
@@ -23,8 +24,16 @@ This repo contains Dapr applications to demonstrate several Dapr building block 
 
 Ensure you have these installed on your machine:
 
-- [.NET 9](https://dotnet.microsoft.com/download/dotnet/9.0)
-- [Dapr CLI](https://docs.dapr.io/getting-started/install-dapr-cli/)
+- [.NET 10](https://dotnet.microsoft.com/download/dotnet/10.0)
+- The [Dapr CLI](https://docs.dapr.io/getting-started/install-dapr-cli/) 1.19.1 with the 1.19.2 runtime. If you have an older Dapr installed, start clean:
+
+    ```bash
+    dapr uninstall --all
+    dapr init --runtime-version 1.19.2
+    dapr --version
+    ```
+
+    `dapr --version` should show CLI version 1.19.1 and runtime version 1.19.2.
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/)
 - [VSCode](https://code.visualstudio.com/) - Although other IDEs can be used to view the code, some VSCode specific extensions are used (such as [DemoTime](https://marketplace.visualstudio.com/items?itemName=eliostruyf.vscode-demo-time)) to help guide you through the slides and the codebase.
 - For *Demo 1b* and *Demo 2* a Postgres database is required that can be installed via docker:
@@ -34,8 +43,16 @@ Ensure you have these installed on your machine:
     docker run --name postgres -e POSTGRES_PASSWORD=postgres123 -d postgres -p 5432:5432 
     ```
 
-1. Clone the this repo to your local machine.
+1. Clone this repo to your local machine.
 2. Open the cloned repo in VSCode and accept the suggested VSCode extensions.
+
+## Running the unit tests
+
+The `BuildingBlockApis.Tests` project tests the workflow, its activities and the endpoints of all demo apps with a substituted `DaprClient`, so no Dapr sidecar or Docker is needed:
+
+```bash
+dotnet test --project BuildingBlockApis.Tests
+```
 
 ## Running the demos with DemoTime
 
