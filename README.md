@@ -16,7 +16,7 @@ This repo contains Dapr applications to demonstrate several Dapr building block 
 - [Prequisites](#prerequisites)
 - [Running the unit tests](#running-the-unit-tests)
 - [Running the demos with DemoTime](#running-the-demos-with-demotime)
-- [Diagrid Dev Dashboard](#diagrid-dev-dashboard)
+- [Inspect the apps with the Dapr Dev Dashboard](#inspect-the-apps-with-the-dapr-dev-dashboard)
 - [Diagrid](#diagrid)
 - [Resources](#resources)
 
@@ -72,13 +72,40 @@ Progress through the slides and demos by clicking the DEMO TIME icon in the stat
 **Demo 5**
 ![Workflow](/.demo/slides/images/dapr-workflow-engine.png)
 
-### Diagrid Dev Dashboard
+## Inspect the apps with the Dapr Dev Dashboard
 
-The [Diagrid Dev Dashboard](https://www.diagrid.io/blog/improving-the-local-dapr-workflow-experience-diagrid-dashboard) is used during local development of Dapr workflow applications. It shows the workflow state, and the full execution history of the workflow instances.
+The [Dapr Dev Dashboard](https://github.com/diagridio/dev-dashboard) is a local dev tool that shows the Dapr apps running on your machine. Look at the apps and components of the demo you run, such as the `workflowservice` app of Demo 5 and its workflow instance.
 
-![Diagrid Dev Dashboard](/.demo/slides/images/diagrid-dev-dashboard-1.jpeg)
+Install it on macOS or Linux:
 
-![Diagrid Dev Dashboard](/.demo/slides/images/diagrid-dev-dashboard-2.jpeg)
+```sh
+curl -sSL https://raw.githubusercontent.com/diagridio/dev-dashboard/main/scripts/install.sh | sh
+```
+
+Or on Windows (PowerShell):
+
+```powershell
+iwr -useb https://raw.githubusercontent.com/diagridio/dev-dashboard/main/scripts/install.ps1 | iex
+```
+
+Start it while the demo is running:
+
+```sh
+diagrid-dev-dashboard
+```
+
+It opens your browser at `http://localhost:9090`.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/diagridio/dev-dashboard/main/docs/images/applications-dark.png">
+  <img alt="Dapr Dev Dashboard: applications" src="https://raw.githubusercontent.com/diagridio/dev-dashboard/main/docs/images/applications-light.png">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/diagridio/dev-dashboard/main/docs/images/components-dark.png">
+  <img alt="Dapr Dev Dashboard: components" src="https://raw.githubusercontent.com/diagridio/dev-dashboard/main/docs/images/components-light.png">
+</picture>
+
 
 ### Diagrid
 
