@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NSubstitute" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <!-- The apps share type names (Program, SocialProfileDetails), so each Demo gets an extern alias. -->
+  <ItemGroup>
+    <ProjectReference Include="..\Demo1\ProfileService\ProfileService.csproj" Aliases="demo1" />
+    <ProjectReference Include="..\Demo2\ProfileService\ProfileService.csproj" Aliases="demo2" />
+    <ProjectReference Include="..\Demo3\ProfileService\ProfileService.csproj" Aliases="demo3profile" />
+    <ProjectReference Include="..\Demo3\ValidationService\ValidationService.csproj" Aliases="demo3validation" />
+    <ProjectReference Include="..\Demo4\ProfileService\ProfileService.csproj" Aliases="demo4profile" />
+    <ProjectReference Include="..\Demo4\ValidationService\ValidationService.csproj" Aliases="demo4validation" />
+    <ProjectReference Include="..\Demo5\WorkflowService\WorkflowService.csproj" />
+  </ItemGroup>
+
+</Project>
