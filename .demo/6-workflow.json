@@ -170,11 +170,23 @@
     },
     {
       "id": "scene-mldt8ezf-jqmr",
-      "title": "Demo 5: Start Diagrid Dev Container",
+      "title": "Demo 5: Start the Dapr Dev Dashboard",
       "steps": [
         {
           "action": "executeTerminalCommand",
-          "command": "docker run -p 8080:8080 ghcr.io/diagridio/diagrid-dashboard:latest",
+          "command": "command -v diagrid-dev-dashboard || curl -sSL https://raw.githubusercontent.com/diagridio/dev-dashboard/main/scripts/install.sh | sh",
+          "terminalId": "diagrid-dev-container",
+          "insertTypingSpeed": 50
+        },
+        {
+          "action": "executeTerminalCommand",
+          "command": "export PATH=\"$HOME/.local/bin:$PATH\"",
+          "terminalId": "diagrid-dev-container",
+          "insertTypingSpeed": 50
+        },
+        {
+          "action": "executeTerminalCommand",
+          "command": "diagrid-dev-dashboard",
           "terminalId": "diagrid-dev-container",
           "insertTypingSpeed": 50
         }
