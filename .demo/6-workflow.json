@@ -180,6 +180,12 @@
         },
         {
           "action": "executeTerminalCommand",
+          "command": "export PATH=\"$HOME/.local/bin:$PATH\"",
+          "terminalId": "diagrid-dev-container",
+          "insertTypingSpeed": 50
+        },
+        {
+          "action": "executeTerminalCommand",
           "command": "diagrid-dev-dashboard",
           "terminalId": "diagrid-dev-container",
           "insertTypingSpeed": 50

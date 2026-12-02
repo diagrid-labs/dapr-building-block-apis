@@ -107,7 +107,7 @@ It opens your browser at `http://localhost:9090`.
 </picture>
 
 
-### Diagrid
+## Diagrid
 
 If you're running Dapr Workflow applications in production check out [Diagrid](https://www.diagrid.io/catalyst), the enterprise platform for Dapr Workflow and Agentic AI.
 
